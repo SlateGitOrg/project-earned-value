@@ -1,0 +1,106 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "scurve",
+  "position": {
+    "x": 240,
+    "y": 20,
+    "width": 640,
+    "height": 420,
+    "z": 0,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimPeriod"
+                    }
+                  },
+                  "Property": "index"
+                }
+              },
+              "queryRef": "DimPeriod.index",
+              "nativeQueryRef": "index"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactEVM"
+                    }
+                  },
+                  "Property": "Cum PV"
+                }
+              },
+              "queryRef": "FactEVM.Cum PV",
+              "nativeQueryRef": "Cum PV"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactEVM"
+                    }
+                  },
+                  "Property": "Cum EV"
+                }
+              },
+              "queryRef": "FactEVM.Cum EV",
+              "nativeQueryRef": "Cum EV"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactEVM"
+                    }
+                  },
+                  "Property": "Cum AC"
+                }
+              },
+              "queryRef": "FactEVM.Cum AC",
+              "nativeQueryRef": "Cum AC"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cumulative PV, EV and AC by project month'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

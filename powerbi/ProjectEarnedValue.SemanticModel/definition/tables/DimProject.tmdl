@@ -1,0 +1,55 @@
+table DimProject
+	lineageTag: 71e8a849-b642-5eb7-8ea3-ec50e0ebb4ab
+
+	column project_id
+		dataType: string
+		lineageTag: 29c4a930-2b8c-530a-9c05-a4478e5b4dcf
+		summarizeBy: none
+		sourceColumn: project_id
+
+	column project_name
+		dataType: string
+		lineageTag: ad079535-7699-51b1-9001-2cb2246a0a6c
+		summarizeBy: none
+		sourceColumn: project_name
+
+	column start_month
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 0a3fdfce-adcb-50aa-911a-4f8f406db95b
+		summarizeBy: none
+		sourceColumn: start_month
+
+	column planned_duration
+		dataType: int64
+		lineageTag: 3fdbc6de-d185-5fb9-a681-2afe6d855dfa
+		summarizeBy: none
+		sourceColumn: planned_duration
+
+	column actual_duration
+		dataType: int64
+		lineageTag: 6e7a5885-9575-5a60-9d88-30990ae06ffe
+		summarizeBy: none
+		sourceColumn: actual_duration
+
+	column status
+		dataType: string
+		lineageTag: 0c92ab8c-0770-5391-9b1a-a34efa58ac2c
+		summarizeBy: none
+		sourceColumn: status
+
+	column bac
+		dataType: int64
+		lineageTag: 24a936c6-7c20-5361-bb05-d40cac3504d3
+		summarizeBy: none
+		sourceColumn: bac
+
+	partition DimProject = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "/DimProject.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"project_id", type text}, {"project_name", type text}, {"start_month", type date}, {"planned_duration", Int64.Type}, {"actual_duration", Int64.Type}, {"status", type text}, {"bac", Int64.Type}}, "en-US")
+				in
+					Typed

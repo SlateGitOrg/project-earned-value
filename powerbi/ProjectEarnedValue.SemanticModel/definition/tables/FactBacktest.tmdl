@@ -1,0 +1,66 @@
+table FactBacktest
+	lineageTag: 24cf700f-dded-5085-98dc-0559dbe5be60
+
+	column backtest_key
+		dataType: string
+		lineageTag: fd55ad4a-137f-5136-90b8-81087058b355
+		summarizeBy: none
+		sourceColumn: backtest_key
+
+	column project_id
+		dataType: string
+		lineageTag: a4aab572-5ee8-5c38-b927-f21263933540
+		summarizeBy: none
+		sourceColumn: project_id
+
+	column checkpoint
+		dataType: int64
+		lineageTag: 2608161d-29bc-555f-a87b-f95713874248
+		summarizeBy: none
+		sourceColumn: checkpoint
+
+	column status_index
+		dataType: int64
+		lineageTag: 76ecd7fc-ee7f-51da-8aff-2685f03a3391
+		summarizeBy: none
+		sourceColumn: status_index
+
+	column kind
+		dataType: string
+		lineageTag: c22622d7-ca92-5876-8313-8f5f9569323e
+		summarizeBy: none
+		sourceColumn: kind
+
+	column method
+		dataType: string
+		lineageTag: ca1659eb-2400-5606-bc05-1cbb417873ff
+		summarizeBy: none
+		sourceColumn: method
+
+	column forecast
+		dataType: double
+		lineageTag: 13c7b3ab-b115-564e-8dd6-2614c9e65733
+		summarizeBy: none
+		sourceColumn: forecast
+
+	column actual
+		dataType: double
+		lineageTag: 23ad1185-46d1-5f84-a1a9-f9a2dbdd4a1e
+		summarizeBy: none
+		sourceColumn: actual
+
+	column abs_pct_error
+		dataType: double
+		lineageTag: 59ced04b-075e-5a5d-8a2c-4bbb78ef3580
+		summarizeBy: none
+		sourceColumn: abs_pct_error
+
+	partition FactBacktest = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "/FactBacktest.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"backtest_key", type text}, {"project_id", type text}, {"checkpoint", Int64.Type}, {"status_index", Int64.Type}, {"kind", type text}, {"method", type text}, {"forecast", type number}, {"actual", type number}, {"abs_pct_error", type number}}, "en-US")
+				in
+					Typed

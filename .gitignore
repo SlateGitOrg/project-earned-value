@@ -1,0 +1,11 @@
+/.venv/
+/.tmp/
+/.pytest_cache/
+/.ruff_cache/
+/dist/
+/build/
+*.egg-info/
+__pycache__/
+/powerbi/**/.pbi/
+/powerbi/**/cache.abf
+/powerbi/**/localSettings.json

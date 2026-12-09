@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "project-earned-value"
+version = "0.1.0"
+description = "Earned value with earned schedule for substation projects, with backtested EAC formulas and a Power BI (PBIP) report."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "project-earned-value contributors" }]
+dependencies = [
+  "duckdb>=1.1,<2",
+  "numpy>=1.26,<3",
+  "pandas>=2.2,<4",
+  "scipy>=1.13,<2",
+  "pyyaml>=6.0",
+  "typer>=0.12,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+project-earned-value = "project_earned_value.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/project_earned_value"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"
+# Our own warnings fail the suite; a new deprecation notice from a dependency does not.
+filterwarnings = [
+  "error",
+  "default::DeprecationWarning",
+  "default::PendingDeprecationWarning",
+  "default::FutureWarning",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["typer.Option", "typer.Argument"]

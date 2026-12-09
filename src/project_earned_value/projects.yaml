@@ -1,0 +1,26 @@
+# Project book for the synthetic EPC programme. The generator reads this file; nothing here is
+# observed data. `actual_months` is null for projects still running at the cut-off.
+cutoff: "2025-06"
+control_accounts:
+  # weight: share of BAC. start/span: fractions of the planned duration. a/b: beta CDF shape.
+  - { id: ENG, name: Engineering, weight: 0.10, start: 0.00, span: 0.45, a: 2.0, b: 3.5, site: false, productivity: 0.98 }
+  - { id: PRC, name: Procurement, weight: 0.38, start: 0.08, span: 0.55, a: 1.5, b: 3.0, site: false, productivity: 1.01 }
+  - { id: CIV, name: Civil, weight: 0.17, start: 0.15, span: 0.55, a: 2.5, b: 2.5, site: true, productivity: 1.00 }
+  - { id: ELE, name: Electrical installation, weight: 0.25, start: 0.40, span: 0.50, a: 2.2, b: 2.2, site: true, productivity: 1.02 }
+  - { id: TNC, name: Testing and commissioning, weight: 0.10, start: 0.78, span: 0.22, a: 2.0, b: 2.0, site: true, productivity: 0.99 }
+site_overhead_share: 0.10   # of the site accounts' BAC, spread over their planned months on site
+projects:
+  - { id: P01, name: "Ashgrove 132/33 kV", start: "2022-02", planned_months: 12, actual_months: 13, bac: 6200000, cpi: 1.03 }
+  - { id: P02, name: "Brackley 66/11 kV", start: "2022-05", planned_months: 10, actual_months: 10, bac: 4100000, cpi: 0.99 }
+  - { id: P03, name: "Cold Harbour 220/66 kV", start: "2022-09", planned_months: 16, actual_months: 20, bac: 14500000, cpi: 0.92, planted: late_job }
+  - { id: P04, name: "Dunmore 275/132 kV", start: "2023-01", planned_months: 18, actual_months: 19, bac: 21000000, cpi: 1.01 }
+  - { id: P05, name: "Eastfield 132/33 kV", start: "2023-03", planned_months: 14, actual_months: 17, bac: 11800000, cpi: 0.97, planted: transformer_slip }
+  - { id: P06, name: "Fenwick 66/11 kV", start: "2023-06", planned_months: 12, actual_months: 12, bac: 8400000, cpi: 1.05 }
+  - { id: P07, name: "Garrow 132/33 kV", start: "2023-08", planned_months: 15, actual_months: 15, bac: 17300000, cpi: 0.85, planted: cost_overrun }
+  - { id: P08, name: "Highmoor 400/132 kV", start: "2023-10", planned_months: 20, actual_months: 18, bac: 27600000, cpi: 1.02, planted: early_job }
+  - { id: P09, name: "Ironbridge 66/11 kV", start: "2024-02", planned_months: 11, actual_months: 12, bac: 5400000, cpi: 0.97 }
+  - { id: P10, name: "Juniper Vale 220/66 kV", start: "2024-06", planned_months: 18, actual_months: null, bac: 22400000, cpi: 0.98, pace: 0.97 }
+  - { id: P11, name: "Kelston 132/33 kV", start: "2024-09", planned_months: 14, actual_months: null, bac: 9700000, cpi: 1.02, pace: 1.01 }
+  - { id: P12, name: "Langdale 132/33 kV", start: "2024-10", planned_months: 16, actual_months: null, bac: 12900000, cpi: 0.96, pace: 0.80, planted: slow_running }
+  - { id: P13, name: "Marlow 66/11 kV", start: "2025-01", planned_months: 12, actual_months: null, bac: 4600000, cpi: 1.00, pace: 0.95 }
+  - { id: P14, name: "Northcote 275/132 kV", start: "2024-12", planned_months: 20, actual_months: null, bac: 25200000, cpi: 1.00, pace: 1.00 }

@@ -1,0 +1,15 @@
+project_id,project_name,start_month,planned_months,actual_months,status,bac,last_status
+P01,Ashgrove 132/33 kV,2022-02-01,12,13,completed,6200000,13
+P02,Brackley 66/11 kV,2022-05-01,10,10,completed,4100000,10
+P03,Cold Harbour 220/66 kV,2022-09-01,16,20,completed,14500000,20
+P04,Dunmore 275/132 kV,2023-01-01,18,19,completed,21000000,19
+P05,Eastfield 132/33 kV,2023-03-01,14,17,completed,11800000,17
+P06,Fenwick 66/11 kV,2023-06-01,12,12,completed,8400000,12
+P07,Garrow 132/33 kV,2023-08-01,15,15,completed,17300000,15
+P08,Highmoor 400/132 kV,2023-10-01,20,18,completed,27600000,18
+P09,Ironbridge 66/11 kV,2024-02-01,11,12,completed,5400000,12
+P10,Juniper Vale 220/66 kV,2024-06-01,18,,in_progress,22400000,13
+P11,Kelston 132/33 kV,2024-09-01,14,,in_progress,9700000,10
+P12,Langdale 132/33 kV,2024-10-01,16,,in_progress,12900000,9
+P13,Marlow 66/11 kV,2025-01-01,12,,in_progress,4600000,6
+P14,Northcote 275/132 kV,2024-12-01,20,,in_progress,25200000,7

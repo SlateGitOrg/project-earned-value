@@ -1,0 +1,42 @@
+table DimControlAccount
+	lineageTag: 29582a44-8908-5721-bf6f-755fa22da2af
+
+	column ca_key
+		dataType: string
+		lineageTag: 0633f2ac-c491-56b2-955f-c475d4107de1
+		summarizeBy: none
+		sourceColumn: ca_key
+
+	column project_id
+		dataType: string
+		lineageTag: a1246764-dab5-5f04-a34e-7124f5519c87
+		summarizeBy: none
+		sourceColumn: project_id
+
+	column ca_id
+		dataType: string
+		lineageTag: 6f719c88-3884-52dc-95d6-0bfbb51761e1
+		summarizeBy: none
+		sourceColumn: ca_id
+
+	column ca_name
+		dataType: string
+		lineageTag: 24e82097-4b47-5d33-8154-8ce3daa5b6af
+		summarizeBy: none
+		sourceColumn: ca_name
+
+	column bac
+		dataType: int64
+		lineageTag: 52aa5f8e-2178-5a4d-83a7-1f4287af6586
+		summarizeBy: none
+		sourceColumn: bac
+
+	partition DimControlAccount = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "/DimControlAccount.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"ca_key", type text}, {"project_id", type text}, {"ca_id", type text}, {"ca_name", type text}, {"bac", Int64.Type}}, "en-US")
+				in
+					Typed

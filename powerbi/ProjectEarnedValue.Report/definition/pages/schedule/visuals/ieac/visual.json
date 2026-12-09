@@ -1,0 +1,88 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "ieac",
+  "position": {
+    "x": 20,
+    "y": 340,
+    "width": 200,
+    "height": 140,
+    "z": 0,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimProject"
+                    }
+                  },
+                  "Property": "project_id"
+                }
+              },
+              "queryRef": "DimProject.project_id",
+              "nativeQueryRef": "project_id"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSchedule"
+                    }
+                  },
+                  "Property": "ES"
+                }
+              },
+              "queryRef": "FactSchedule.ES",
+              "nativeQueryRef": "ES"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSchedule"
+                    }
+                  },
+                  "Property": "IEAC(t)"
+                }
+              },
+              "queryRef": "FactSchedule.IEAC(t)",
+              "nativeQueryRef": "IEAC(t)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ES and IEAC(t)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

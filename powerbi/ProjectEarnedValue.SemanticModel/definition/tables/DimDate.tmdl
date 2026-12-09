@@ -1,0 +1,37 @@
+table DimDate
+	lineageTag: 4cb97e0f-47d3-5b77-b868-ac4675a05e83
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: e41f2100-2e7e-5efb-b02d-36ea9cba3ac9
+		summarizeBy: none
+		sourceColumn: date
+
+	column year
+		dataType: int64
+		lineageTag: 9b5f5dd8-bbc5-557a-9a25-d03edb0e9b5f
+		summarizeBy: none
+		sourceColumn: year
+
+	column month_number
+		dataType: int64
+		lineageTag: 8c4d3b70-2118-5618-8349-7d3b9886acc2
+		summarizeBy: none
+		sourceColumn: month_number
+
+	column month_label
+		dataType: string
+		lineageTag: 0ef1f672-3f2e-5605-8554-0b9ae598e9b5
+		summarizeBy: none
+		sourceColumn: month_label
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "/DimDate.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"date", type date}, {"year", Int64.Type}, {"month_number", Int64.Type}, {"month_label", type text}}, "en-US")
+				in
+					Typed

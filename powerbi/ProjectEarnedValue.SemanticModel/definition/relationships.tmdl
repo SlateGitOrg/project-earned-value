@@ -1,0 +1,27 @@
+relationship 25610fc3-744b-5102-abe2-52ec96f77be3
+	fromColumn: FactEVM.ca_key
+	toColumn: DimControlAccount.ca_key
+
+relationship fce8cc35-bc87-58b4-b4ae-ab6253fa8d01
+	fromColumn: DimControlAccount.project_id
+	toColumn: DimProject.project_id
+
+relationship e969626c-4992-51dc-b370-a177fb2711b9
+	fromColumn: FactEVM.period_key
+	toColumn: DimPeriod.period_key
+
+relationship 2e9a7856-701e-5bec-951f-f1ee62b893eb
+	fromColumn: FactEVM.month
+	toColumn: DimDate.date
+
+relationship 19bceb4d-0ad7-5910-aafa-33e9c2b108d5
+	fromColumn: FactSchedule.period_key
+	toColumn: DimPeriod.period_key
+
+relationship a10c4d34-f963-5dbc-ab52-a4fed54d33cc
+	fromColumn: FactSchedule.project_id
+	toColumn: DimProject.project_id
+
+relationship e08c7848-cbb6-534a-89b2-15c3ff1360c7
+	fromColumn: FactBacktest.project_id
+	toColumn: DimProject.project_id

@@ -1,0 +1,71 @@
+project_id,ca_id,ca_name,bac
+P01,ENG,Engineering,620000
+P01,PRC,Procurement,2356000
+P01,CIV,Civil,1054000
+P01,ELE,Electrical installation,1550000
+P01,TNC,Testing and commissioning,620000
+P02,ENG,Engineering,410000
+P02,PRC,Procurement,1558000
+P02,CIV,Civil,697000
+P02,ELE,Electrical installation,1025000
+P02,TNC,Testing and commissioning,410000
+P03,ENG,Engineering,1450000
+P03,PRC,Procurement,5510000
+P03,CIV,Civil,2465000
+P03,ELE,Electrical installation,3625000
+P03,TNC,Testing and commissioning,1450000
+P04,ENG,Engineering,2100000
+P04,PRC,Procurement,7980000
+P04,CIV,Civil,3570000
+P04,ELE,Electrical installation,5250000
+P04,TNC,Testing and commissioning,2100000
+P05,ENG,Engineering,1180000
+P05,PRC,Procurement,4484000
+P05,CIV,Civil,2006000
+P05,ELE,Electrical installation,2950000
+P05,TNC,Testing and commissioning,1180000
+P06,ENG,Engineering,840000
+P06,PRC,Procurement,3192000
+P06,CIV,Civil,1428000
+P06,ELE,Electrical installation,2100000
+P06,TNC,Testing and commissioning,840000
+P07,ENG,Engineering,1730000
+P07,PRC,Procurement,6574000
+P07,CIV,Civil,2941000
+P07,ELE,Electrical installation,4325000
+P07,TNC,Testing and commissioning,1730000
+P08,ENG,Engineering,2760000
+P08,PRC,Procurement,10488000
+P08,CIV,Civil,4692000
+P08,ELE,Electrical installation,6900000
+P08,TNC,Testing and commissioning,2760000
+P09,ENG,Engineering,540000
+P09,PRC,Procurement,2052000
+P09,CIV,Civil,918000
+P09,ELE,Electrical installation,1350000
+P09,TNC,Testing and commissioning,540000
+P10,ENG,Engineering,2240000
+P10,PRC,Procurement,8512000
+P10,CIV,Civil,3808000
+P10,ELE,Electrical installation,5600000
+P10,TNC,Testing and commissioning,2240000
+P11,ENG,Engineering,970000
+P11,PRC,Procurement,3686000
+P11,CIV,Civil,1649000
+P11,ELE,Electrical installation,2425000
+P11,TNC,Testing and commissioning,970000
+P12,ENG,Engineering,1290000
+P12,PRC,Procurement,4902000
+P12,CIV,Civil,2193000
+P12,ELE,Electrical installation,3225000
+P12,TNC,Testing and commissioning,1290000
+P13,ENG,Engineering,460000
+P13,PRC,Procurement,1748000
+P13,CIV,Civil,782000
+P13,ELE,Electrical installation,1150000
+P13,TNC,Testing and commissioning,460000
+P14,ENG,Engineering,2520000
+P14,PRC,Procurement,9576000
+P14,CIV,Civil,4284000
+P14,ELE,Electrical installation,6300000
+P14,TNC,Testing and commissioning,2520000

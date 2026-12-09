@@ -1,0 +1,14 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+
+ref table DimProject
+ref table DimControlAccount
+ref table DimPeriod
+ref table DimDate
+ref table FactEVM
+ref table FactSchedule
+ref table FactBacktest
+
+ref expression DataFolder

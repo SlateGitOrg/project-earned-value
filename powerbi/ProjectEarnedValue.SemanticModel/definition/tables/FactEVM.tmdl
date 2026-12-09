@@ -1,0 +1,116 @@
+table FactEVM
+	lineageTag: d57a592c-dfca-530d-a491-447469440d01
+
+	measure PV = SUM(FactEVM[pv])
+		formatString: #,0
+		lineageTag: ee11ab13-46e8-5926-ba8f-9cc2df8a7adf
+
+	measure EV = SUM(FactEVM[ev])
+		formatString: #,0
+		lineageTag: d3989c3c-410c-5613-8100-3855cd2af96b
+
+	measure AC = SUM(FactEVM[ac])
+		formatString: #,0
+		lineageTag: 0b4667de-69e9-5d78-a0b1-597c6e49b572
+
+	measure BAC = SUM(DimControlAccount[bac])
+		formatString: #,0
+		lineageTag: 8e0da386-c939-507b-af4b-f79f58d0d0d3
+
+	measure 'Cum PV' =
+			CALCULATE(
+				[PV],
+				REMOVEFILTERS(DimDate),
+				FILTER(ALL(DimPeriod), DimPeriod[index] <= MAX(DimPeriod[index]))
+			)
+		formatString: #,0
+		lineageTag: 91764330-99fc-5d3a-8c17-1de5c6d83af0
+
+	measure 'Cum EV' =
+			CALCULATE(
+				[EV],
+				REMOVEFILTERS(DimDate),
+				FILTER(ALL(DimPeriod), DimPeriod[index] <= MAX(DimPeriod[index]))
+			)
+		formatString: #,0
+		lineageTag: dc12f520-cd39-5165-b075-e4c9f6fac413
+
+	measure 'Cum AC' =
+			CALCULATE(
+				[AC],
+				REMOVEFILTERS(DimDate),
+				FILTER(ALL(DimPeriod), DimPeriod[index] <= MAX(DimPeriod[index]))
+			)
+		formatString: #,0
+		lineageTag: 6b68d5af-60b7-5ee6-9e04-97d573fedc54
+
+	measure CV = [Cum EV] - [Cum AC]
+		formatString: #,0
+		lineageTag: 3edd6dda-cd04-5b97-bfe3-cf9b9c818a6b
+
+	measure SV = [Cum EV] - [Cum PV]
+		formatString: #,0
+		lineageTag: af52e619-8f3a-54cd-8339-47d66d4fa398
+
+	measure CPI = DIVIDE([Cum EV], [Cum AC])
+		formatString: 0.000
+		lineageTag: 778a2ace-b1c2-5b5e-9188-367536d6dad8
+
+	measure SPI = DIVIDE([Cum EV], [Cum PV])
+		formatString: 0.000
+		lineageTag: e795a13b-5c3f-5162-8af5-50ddaa09a955
+
+	measure 'EAC CPI' = DIVIDE([BAC], [CPI])
+		formatString: #,0
+		lineageTag: 5154504e-0867-5075-911b-f59a54b58c72
+
+	measure VAC = [BAC] - [EAC CPI]
+		formatString: #,0
+		lineageTag: e98f92e3-d3d0-5ec6-b854-fbbd78f53755
+
+	column ca_key
+		dataType: string
+		lineageTag: 5836e74f-cb77-5885-bb87-3035abae28d9
+		summarizeBy: none
+		sourceColumn: ca_key
+
+	column period_key
+		dataType: string
+		lineageTag: be122f49-b6e6-59a8-8a9d-69a97841c39f
+		summarizeBy: none
+		sourceColumn: period_key
+
+	column month
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: c21c676a-e0f1-512f-b4fe-c868748336e4
+		summarizeBy: none
+		sourceColumn: month
+
+	column pv
+		dataType: int64
+		lineageTag: 02fdf623-6e43-59dd-9e6b-b952250beecf
+		summarizeBy: none
+		sourceColumn: pv
+
+	column ev
+		dataType: int64
+		lineageTag: 000de926-12eb-5919-b084-a0fb86ef466b
+		summarizeBy: none
+		sourceColumn: ev
+
+	column ac
+		dataType: int64
+		lineageTag: f93baf10-3844-5a19-810e-1bf478974cfd
+		summarizeBy: none
+		sourceColumn: ac
+
+	partition FactEVM = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "/FactEVM.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"ca_key", type text}, {"period_key", type text}, {"month", type date}, {"pv", Int64.Type}, {"ev", Int64.Type}, {"ac", Int64.Type}}, "en-US")
+				in
+					Typed

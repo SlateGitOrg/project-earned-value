@@ -1,0 +1,80 @@
+table FactSchedule
+	lineageTag: 8f4ca077-7cb5-5473-8205-394a88ab9eaa
+
+	measure ES =
+			IF(
+				ISINSCOPE(DimProject[project_id]),
+				MAX(FactSchedule[es])
+			)
+		formatString: 0.00
+		lineageTag: 431a2743-828c-534f-aca6-a34bdf0da230
+
+	measure 'SPI(t)' =
+			IF(
+				ISINSCOPE(DimProject[project_id]),
+				DIVIDE(MAX(FactSchedule[es]), MAX(FactSchedule[idx]))
+			)
+		formatString: 0.000
+		lineageTag: c573f2b1-0103-5f09-8687-7286bda892cc
+
+	measure 'IEAC(t)' =
+			IF(
+				ISINSCOPE(DimProject[project_id]),
+				DIVIDE(MAX(DimProject[planned_duration]), [SPI(t)])
+			)
+		formatString: 0.0
+		lineageTag: d36bd06b-edf3-5fc5-a7f2-4ffd04cd6b71
+
+	measure 'EAC ES' =
+			IF(
+				ISINSCOPE(DimProject[project_id]),
+				[Cum AC] + DIVIDE([BAC] - [Cum EV], [CPI] * [SPI(t)])
+			)
+		formatString: #,0
+		lineageTag: dc64a21d-e943-5f76-a408-55081c7dfa7f
+
+	column period_key
+		dataType: string
+		lineageTag: ba9166e0-7942-57bf-bf29-be1b5ec8fd89
+		summarizeBy: none
+		sourceColumn: period_key
+
+	column project_id
+		dataType: string
+		lineageTag: af688f4d-3ffd-52bc-9d06-a9bf843b35cb
+		summarizeBy: none
+		sourceColumn: project_id
+
+	column idx
+		dataType: int64
+		lineageTag: e0d654c9-8fad-5238-ac35-75b0efe3aad8
+		summarizeBy: none
+		sourceColumn: idx
+
+	column es
+		dataType: double
+		lineageTag: c8a33279-c6a4-5c5c-abd2-9895eadba679
+		summarizeBy: none
+		sourceColumn: es
+
+	column spi_t
+		dataType: double
+		lineageTag: 08168cad-7095-590f-bbbb-1540b80df8ed
+		summarizeBy: none
+		sourceColumn: spi_t
+
+	column ieac_t
+		dataType: double
+		lineageTag: 79c7c1fd-5500-57a8-b918-99f9dba3f855
+		summarizeBy: none
+		sourceColumn: ieac_t
+
+	partition FactSchedule = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "/FactSchedule.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"period_key", type text}, {"project_id", type text}, {"idx", Int64.Type}, {"es", type number}, {"spi_t", type number}, {"ieac_t", type number}}, "en-US")
+				in
+					Typed

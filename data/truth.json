@@ -1,0 +1,110 @@
+{
+  "completed": {
+    "P01": {
+      "actual_months": 13,
+      "bac": 6200000,
+      "final_cost": 6019418,
+      "final_cpi": 1.03,
+      "planned_months": 12,
+      "planted": null
+    },
+    "P02": {
+      "actual_months": 10,
+      "bac": 4100000,
+      "final_cost": 4141415,
+      "final_cpi": 0.99,
+      "planned_months": 10,
+      "planted": null
+    },
+    "P03": {
+      "actual_months": 20,
+      "bac": 14500000,
+      "final_cost": 15760869,
+      "final_cpi": 0.92,
+      "planned_months": 16,
+      "planted": "late_job"
+    },
+    "P04": {
+      "actual_months": 19,
+      "bac": 21000000,
+      "final_cost": 20792080,
+      "final_cpi": 1.01,
+      "planned_months": 18,
+      "planted": null
+    },
+    "P05": {
+      "actual_months": 17,
+      "bac": 11800000,
+      "final_cost": 12164948,
+      "final_cpi": 0.97,
+      "planned_months": 14,
+      "planted": "transformer_slip"
+    },
+    "P06": {
+      "actual_months": 12,
+      "bac": 8400000,
+      "final_cost": 8000000,
+      "final_cpi": 1.05,
+      "planned_months": 12,
+      "planted": null
+    },
+    "P07": {
+      "actual_months": 15,
+      "bac": 17300000,
+      "final_cost": 20352941,
+      "final_cpi": 0.85,
+      "planned_months": 15,
+      "planted": "cost_overrun"
+    },
+    "P08": {
+      "actual_months": 18,
+      "bac": 27600000,
+      "final_cost": 27058825,
+      "final_cpi": 1.02,
+      "planned_months": 20,
+      "planted": "early_job"
+    },
+    "P09": {
+      "actual_months": 12,
+      "bac": 5400000,
+      "final_cost": 5567010,
+      "final_cpi": 0.97,
+      "planned_months": 11,
+      "planted": null
+    }
+  },
+  "cutoff": "2025-06",
+  "in_progress": {
+    "P10": {
+      "pace": 0.97,
+      "planned_months": 18,
+      "planted": null,
+      "status_months": 13
+    },
+    "P11": {
+      "pace": 1.01,
+      "planned_months": 14,
+      "planted": null,
+      "status_months": 10
+    },
+    "P12": {
+      "pace": 0.8,
+      "planned_months": 16,
+      "planted": "slow_running",
+      "status_months": 9
+    },
+    "P13": {
+      "pace": 0.95,
+      "planned_months": 12,
+      "planted": null,
+      "status_months": 6
+    },
+    "P14": {
+      "pace": 1.0,
+      "planned_months": 20,
+      "planted": null,
+      "status_months": 7
+    }
+  },
+  "seed": 11
+}

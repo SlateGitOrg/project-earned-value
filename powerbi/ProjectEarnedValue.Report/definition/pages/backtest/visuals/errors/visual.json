@@ -1,0 +1,101 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "errors",
+  "position": {
+    "x": 240,
+    "y": 20,
+    "width": 640,
+    "height": 300,
+    "z": 0,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactBacktest"
+                    }
+                  },
+                  "Property": "checkpoint"
+                }
+              },
+              "queryRef": "FactBacktest.checkpoint",
+              "nativeQueryRef": "checkpoint"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactBacktest"
+                        }
+                      },
+                      "Property": "abs_pct_error"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "FactBacktest.abs_pct_error",
+              "nativeQueryRef": "abs_pct_error"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactBacktest"
+                    }
+                  },
+                  "Property": "method"
+                }
+              },
+              "queryRef": "FactBacktest.method",
+              "nativeQueryRef": "method"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Mean absolute % error by checkpoint'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

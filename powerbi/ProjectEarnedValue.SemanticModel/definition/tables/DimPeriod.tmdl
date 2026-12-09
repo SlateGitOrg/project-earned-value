@@ -1,0 +1,37 @@
+table DimPeriod
+	lineageTag: 961db9db-6b16-5ad3-823c-f3e85ce2219e
+
+	column period_key
+		dataType: string
+		lineageTag: 33fc6c32-feef-5ad1-8d21-df90c8682b1e
+		summarizeBy: none
+		sourceColumn: period_key
+
+	column project_id
+		dataType: string
+		lineageTag: 8b7443d9-0c10-5412-ace1-a0165a87af20
+		summarizeBy: none
+		sourceColumn: project_id
+
+	column index
+		dataType: int64
+		lineageTag: 4a5d9f9b-ccc6-5518-bd33-9ec8fdcbb0b8
+		summarizeBy: none
+		sourceColumn: index
+
+	column calendar_month
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: aeae5643-44d9-5a4d-ac74-13bd4bd03405
+		summarizeBy: none
+		sourceColumn: calendar_month
+
+	partition DimPeriod = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "/DimPeriod.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"period_key", type text}, {"project_id", type text}, {"index", Int64.Type}, {"calendar_month", type date}}, "en-US")
+				in
+					Typed

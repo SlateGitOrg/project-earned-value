@@ -1,0 +1,144 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "projects",
+  "position": {
+    "x": 20,
+    "y": 130,
+    "width": 860,
+    "height": 300,
+    "z": 0,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimProject"
+                    }
+                  },
+                  "Property": "project_id"
+                }
+              },
+              "queryRef": "DimProject.project_id",
+              "nativeQueryRef": "project_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimProject"
+                    }
+                  },
+                  "Property": "project_name"
+                }
+              },
+              "queryRef": "DimProject.project_name",
+              "nativeQueryRef": "project_name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactEVM"
+                    }
+                  },
+                  "Property": "BAC"
+                }
+              },
+              "queryRef": "FactEVM.BAC",
+              "nativeQueryRef": "BAC"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactEVM"
+                    }
+                  },
+                  "Property": "CPI"
+                }
+              },
+              "queryRef": "FactEVM.CPI",
+              "nativeQueryRef": "CPI"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactEVM"
+                    }
+                  },
+                  "Property": "SPI"
+                }
+              },
+              "queryRef": "FactEVM.SPI",
+              "nativeQueryRef": "SPI"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSchedule"
+                    }
+                  },
+                  "Property": "SPI(t)"
+                }
+              },
+              "queryRef": "FactSchedule.SPI(t)",
+              "nativeQueryRef": "SPI(t)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSchedule"
+                    }
+                  },
+                  "Property": "IEAC(t)"
+                }
+              },
+              "queryRef": "FactSchedule.IEAC(t)",
+              "nativeQueryRef": "IEAC(t)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Projects at the cut-off'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
